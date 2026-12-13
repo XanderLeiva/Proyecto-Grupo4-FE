@@ -44,28 +44,24 @@ export class RecetaService {
     });
   }
 
-  // GET /api/Receta/Paciente/{idPaciente}  (paciente o personal de salud)
-  obtenerPorPaciente(idPaciente: string): Observable<Receta[]> {
-    return this.http.get<Receta[]>(`${this.apiUrl}/Paciente/${idPaciente}`, {
+  // GET /api/Receta/Mis-Recetas  (paciente)
+  obtenerMisRecetas(): Observable<Receta[]> {
+    return this.http.get<Receta[]>(`${this.apiUrl}/Mis-Recetas`, {
       headers: this.getHeaders(),
     });
   }
 
   // POST /api/Receta/{id}/entregas  (personal de salud)
-  registrarEntrega(idReceta: string, dto: NuevaEntrega): Observable<Entrega> {
-    return this.http.post<Entrega>(`${this.apiUrl}/${idReceta}/entregas`, dto, {
+  registrarEntrega(idReceta: string, dto: NuevaEntrega): Observable<Receta> {
+    return this.http.post<Receta>(`${this.apiUrl}/${idReceta}/entregas`, dto, {
       headers: this.getHeaders(),
     });
   }
 
-  // PUT /api/Receta/{id}/cancelar  (personal de salud)
-  cancelar(id: string): Observable<Receta> {
-    return this.http.put<Receta>(
-      `${this.apiUrl}/${id}/cancelar`,
-      {},
-      {
-        headers: this.getHeaders(),
-      },
-    );
+  // GET /api/Receta/{id}/entregas  (personal de salud)
+  obtenerEntregas(idReceta: string): Observable<Entrega[]> {
+    return this.http.get<Entrega[]>(`${this.apiUrl}/${idReceta}/entregas`, {
+      headers: this.getHeaders(),
+    });
   }
 }

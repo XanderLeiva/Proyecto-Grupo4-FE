@@ -1,0 +1,125 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Recetas</h1>
+    <nav class="menu">
+      <a mat-button routerLink="/agenda">Agenda</a>
+      <a mat-button routerLink="/medicamentos">Medicamentos</a>
+      <a mat-button routerLink="/inventario">Inventario</a>
+      <a mat-button routerLink="/recetas">Recetas</a>
+      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
+    </nav>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>Nueva receta</mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de la cita</mat-label>
+        <input matInput type="date" [(ngModel)]="fecha" (change)="cargarCitas()">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cita</mat-label>
+        <mat-select [(ngModel)]="idCita" [disabled]="citas.length === 0">
+          @for (c of citas; track c.id) {
+            <mat-option [value]="c.id">{{ c.servicio }} - paciente {{ c.idPaciente }}</mat-option>
+          }
+        </mat-select>
+        @if (citas.length === 0) {
+          <mat-hint>No hay citas en esa fecha</mat-hint>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Medicamento</mat-label>
+        <mat-select [(ngModel)]="idMedicamento">
+          @for (m of medicamentos; track m.id) {
+            <mat-option [value]="m.id">{{ m.nombre }} - {{ m.dosis }} mg</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad</mat-label>
+        <input matInput type="number" min="1" step="1" [(ngModel)]="cantidad">
+      </mat-form-field>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="onCrear()" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : 'Crear receta' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  @if (recetas.length === 0) {
+    <p class="empty">No hay recetas en este centro.</p>
+  }
+
+  @for (r of recetas; track r.id) {
+    <mat-card class="item-card">
+      <mat-card-content>
+        <div class="item-header">
+          <h3>{{ nombreMedicamento(r.idMedicamento) }}</h3>
+          <span [class]="'estado ' + r.estado">{{ r.estado }}</span>
+        </div>
+        <p>Paciente: {{ r.idPaciente }}</p>
+        <p>Entregado: {{ r.entregado }} de {{ r.cantidad }}</p>
+        <p>Fecha: {{ r.fechaRegistro.slice(0, 10) }}</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        @if (r.estado !== estados.Completa) {
+          <button mat-raised-button color="primary" (click)="abrirEntrega(r)">Entregar</button>
+        }
+        <button mat-stroked-button (click)="verEntregas(r)">Ver entregas</button>
+      </mat-card-actions>
+
+      @if (recetaActiva?.id === r.id) {
+        <mat-card-content>
+          @if (lotes.length === 0) {
+            <p class="error">No hay lotes vigentes con stock de este medicamento.</p>
+          } @else {
+            <mat-form-field appearance="outline">
+              <mat-label>Lote</mat-label>
+              <mat-select [(ngModel)]="idInventario">
+                @for (l of lotes; track l.id) {
+                  <mat-option [value]="l.id">
+                    {{ l.lote }} - stock {{ l.stock }} - vence {{ l.fechaVencimiento.slice(0, 10) }}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Cantidad a entregar</mat-label>
+              <input matInput type="number" min="1" step="1" [(ngModel)]="cantidadEntrega">
+            </mat-form-field>
+            <button mat-raised-button color="primary" (click)="onEntregar()">Confirmar entrega</button>
+          }
+          <button mat-button (click)="recetaActiva = null">Volver</button>
+        </mat-card-content>
+      }
+
+      @if (idHistorial === r.id) {
+        <mat-card-content>
+          @if (entregas.length === 0) {
+            <p class="empty">Todavia no hay entregas.</p>
+          }
+          @for (e of entregas; track e.id) {
+            <p>{{ e.fechaRegistro.slice(0, 10) }}: {{ e.cantidad }} unidades</p>
+          }
+        </mat-card-content>
+      }
+    </mat-card>
+  }
+
+</div>

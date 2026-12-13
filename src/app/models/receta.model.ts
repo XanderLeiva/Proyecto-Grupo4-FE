@@ -20,6 +20,5 @@ export interface CrearReceta {
 export const EstadosReceta = {
   Pendiente: 'Pendiente',
   Parcial: 'Parcial',
-  Entregada: 'Entregada',
-  Cancelada: 'Cancelada',
+  Completa: 'Completa',
 } as const;

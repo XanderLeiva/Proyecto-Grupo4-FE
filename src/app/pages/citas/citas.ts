@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -14,7 +14,7 @@ import { CentroSalud } from '../../models/centro.model';
 @Component({
   selector: 'app-citas',
   standalone: true,
-  imports: [FormsModule, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
+  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
   templateUrl: './citas.html',
   styleUrl: './citas.css',
 })

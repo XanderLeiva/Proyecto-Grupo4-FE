@@ -43,16 +43,9 @@ export class InventarioService {
     });
   }
 
-  // GET /api/Inventario/Bajo-Stock  (personal de salud)
+  // GET /api/Inventario/Stock-Bajo  (personal de salud)
   obtenerBajoStock(): Observable<Inventario[]> {
-    return this.http.get<Inventario[]>(`${this.apiUrl}/Bajo-Stock`, {
-      headers: this.getHeaders(),
-    });
-  }
-
-  // GET /api/Inventario/Proximos-Vencer  (personal de salud)
-  obtenerProximosVencer(): Observable<Inventario[]> {
-    return this.http.get<Inventario[]>(`${this.apiUrl}/Proximos-Vencer`, {
+    return this.http.get<Inventario[]>(`${this.apiUrl}/Stock-Bajo`, {
       headers: this.getHeaders(),
     });
   }
