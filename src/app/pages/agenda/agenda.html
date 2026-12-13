@@ -2,13 +2,6 @@
 
   <div class="header">
     <h1>Agenda del dia</h1>
-    @if (esPersonal) {
-      <nav>
-        <a mat-button routerLink="/medicamentos">Medicamentos</a>
-        <a mat-button routerLink="/inventario">Inventario</a>
-        <a mat-button routerLink="/recetas">Recetas</a>
-      </nav>
-    }
     <button mat-raised-button color="warn" (click)="onLogout()">
       Cerrar Sesion
     </button>

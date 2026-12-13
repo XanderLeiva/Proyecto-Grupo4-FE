@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,7 +11,7 @@ import { Cita, EstadosCita } from '../../models/cita.model';
 @Component({
   selector: 'app-agenda',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatCardModule],
+  imports: [FormsModule, MatInputModule, MatButtonModule, MatCardModule],
   templateUrl: './agenda.html',
   styleUrl: './agenda.css',
 })
@@ -29,17 +29,14 @@ export class AgendaComponent implements OnInit {
   mensajeExito: string = '';
 
   readonly estados = EstadosCita;
-  esPersonal: boolean = false;
 
   constructor(
     private authService: AuthService,
     private citaService: CitaService,
     private router: Router,
-    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
-    this.esPersonal = this.authService.getRol() === 'personal de salud';
     this.cargarAgenda();
   }
 
@@ -50,7 +47,6 @@ export class AgendaComponent implements OnInit {
     this.citaService.obtenerAgenda(this.fecha).subscribe({
       next: (data) => {
         this.citas = data;
-        this.cdr.markForCheck();
       },
       error: (error) => {
         this.citas = [];
