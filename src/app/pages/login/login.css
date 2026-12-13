@@ -1,8 +1,7 @@
-
 .login-container {
   display: flex;
   justify-content: center;
-  align-content: center;
+  align-items: center;
   height: 100vh;
 }
 
@@ -11,13 +10,13 @@ mat-card {
   padding: 20px;
 }
 
-mat-card-field {
+mat-form-field {
   width: 100%;
   margin-bottom: 10px;
   display: block;
 }
 
-.error{
+.error {
   color: red;
   font-size: 14px;
 }
