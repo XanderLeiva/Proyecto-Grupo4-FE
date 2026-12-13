@@ -1,0 +1,76 @@
+<div class="agenda-container">
+
+  <div class="header">
+    <h1>Agenda del dia</h1>
+    <button mat-raised-button color="warn" (click)="onLogout()">
+      Cerrar Sesion
+    </button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha</mat-label>
+        <input matInput type="date" [(ngModel)]="fecha" (change)="cargarAgenda()">
+      </mat-form-field>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  @if (citas.length === 0) {
+    <p class="empty">No hay citas para esta fecha.</p>
+  }
+
+  @for (cita of citas; track cita.id) {
+    <mat-card class="cita-card">
+      <mat-card-content>
+        <div class="cita-header">
+          <h3>Servicio: {{ cita.servicio }}</h3>
+          <span class="estado" [class]="'estado ' + cita.estadoCita">
+            {{ cita.estadoCita }}
+          </span>
+        </div>
+        <p>Paciente: {{ cita.idPaciente }}</p>
+        <p>Fecha: {{ cita.fechaCita }}</p>
+        @if (cita.motivoEstado) {
+          <p>Motivo: {{ cita.motivoEstado }}</p>
+        }
+      </mat-card-content>
+
+      @if (cita.estadoCita === estados.Programada) {
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="onAtendida(cita)">Atendida</button>
+          <button mat-stroked-button (click)="onInasistencia(cita)">No asistio</button>
+          <button mat-stroked-button (click)="abrirAccion(cita, 'reprogramar')">Reprogramar</button>
+          <button mat-stroked-button color="warn" (click)="abrirAccion(cita, 'cancelar')">Cancelar</button>
+        </mat-card-actions>
+      }
+
+      @if (citaActiva?.id === cita.id) {
+        <mat-card-content class="accion-panel">
+          @if (accion === 'reprogramar') {
+            <mat-form-field appearance="outline">
+              <mat-label>Nueva fecha</mat-label>
+              <input matInput type="date" [(ngModel)]="nuevaFecha">
+            </mat-form-field>
+          }
+          <mat-form-field appearance="outline">
+            <mat-label>Justificacion</mat-label>
+            <textarea matInput rows="2" [(ngModel)]="justificacion"></textarea>
+          </mat-form-field>
+          <button mat-raised-button color="primary" (click)="onConfirmarAccion()">
+            Confirmar {{ accion }}
+          </button>
+          <button mat-button (click)="cerrarAccion()">Volver</button>
+        </mat-card-content>
+      }
+    </mat-card>
+  }
+
+</div>
