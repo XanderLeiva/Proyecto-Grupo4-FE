@@ -5,12 +5,19 @@ import { authGuard, rolGuard } from './services/auth.guard';
 import { CitasComponent } from './pages/citas/citas';
 import { AgendaComponent } from './pages/agenda/agenda';
 
-
 export const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'citas', component: CitasComponent, canActivate: [authGuard, rolGuard(['paciente'])] },
-  { path: 'agenda', component: AgendaComponent, canActivate: [authGuard, rolGuard(['personal de salud'])] },
+  {
+    path: 'citas',
+    component: CitasComponent,
+    canActivate: [authGuard, rolGuard(['paciente', 'administrador'])],
+  },
+  {
+    path: 'agenda',
+    component: AgendaComponent,
+    canActivate: [authGuard, rolGuard(['personal de salud', 'administrador'])],
+  },
   { path: '**', redirectTo: '/login' },
 ];
