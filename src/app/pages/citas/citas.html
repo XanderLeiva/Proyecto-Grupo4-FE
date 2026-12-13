@@ -1,0 +1,104 @@
+<div class="citas-container">
+
+  <div class="header">
+    <h1>Mis citas</h1>
+    <button mat-raised-button color="warn" (click)="onLogout()">
+      Cerrar Sesion
+    </button>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>
+      Nueva Cita
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Municipio</mat-label>
+        <mat-select [(ngModel)]="municipio" (selectionChange)="onMunicipioChange()">
+          <mat-option value="">Todos</mat-option>
+          @for (m of municipios; track m) {
+            <mat-option [value]="m">{{ m }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Centro de salud</mat-label>
+        <mat-select [(ngModel)]="idCentro" (selectionChange)="onCentroChange()">
+          @for (c of centrosFiltrados; track c.id) {
+            <mat-option [value]="c.id">{{ c.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Servicio</mat-label>
+        <mat-select [(ngModel)]="servicio" [disabled]="servicios.length === 0">
+          @for (s of servicios; track s) {
+            <mat-option [value]="s">{{ s }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha</mat-label>
+        <input matInput type="date" [(ngModel)]="fecha" [min]="hoy">
+      </mat-form-field>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+
+      @if (fechasCercanas.length > 0) {
+        <div class="fechas-cercanas">
+          <span>Fechas con cupo:</span>
+          @for (f of fechasCercanas; track f) {
+            <button mat-stroked-button (click)="elegirFecha(f)">{{ f }}</button>
+          }
+        </div>
+      }
+
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="onSolicitar()" [disabled]="cargando">
+        {{ cargando ? 'Solicitando...' : 'Solicitar Cita' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  @if (citas.length === 0) {
+    <p class="empty">Aun no tienes citas. Solicita una.</p>
+  }
+
+  @for (cita of citas; track cita.id) {
+    <mat-card class="cita-card">
+      <mat-card-content>
+        <div class="cita-header">
+          <h3>{{ nombreCentro(cita.idCentro) }}</h3>
+          <span class="estado" [class]="'estado ' + cita.estadoCita">
+            {{ cita.estadoCita }}
+          </span>
+        </div>
+        <p>Servicio: {{ cita.servicio }}</p>
+        <p>Fecha: {{ cita.fechaCita }}</p>
+        @if (cita.motivoEstado) {
+          <p>Motivo: {{ cita.motivoEstado }}</p>
+        }
+      </mat-card-content>
+
+      @if (cita.estadoCita === estados.Programada) {
+        <mat-card-actions>
+          <button mat-stroked-button color="warn" (click)="onCancelar(cita)">
+            Cancelar cita
+          </button>
+        </mat-card-actions>
+      }
+    </mat-card>
+  }
+
+</div>

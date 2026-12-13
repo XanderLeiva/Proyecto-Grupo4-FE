@@ -1,0 +1,78 @@
+.agenda-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-card {
+  margin-bottom: 30px;
+  padding: 10px;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+}
+
+.exito {
+  color: #1b5e20;
+  font-size: 14px;
+}
+
+.empty {
+  color: gray;
+  text-align: center;
+}
+
+.fechas-cercanas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cita-card {
+  margin-bottom: 15px;
+}
+
+.cita-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.estado {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.Programada { background-color: #bbdefb; color: #0d47a1; }
+.Atendida   { background-color: #c8e6c9; color: #1b5e20; }
+.Cancelada  { background-color: #ffcdd2; color: #b71c1c; }
+.NoAsistio  { background-color: #fff9c4; color: #f57f17; }
+
+mat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accion-panel {
+  padding-top: 10px;
+}
