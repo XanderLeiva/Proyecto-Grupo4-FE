@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +7,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: "app-register",
+  selector: 'app-register',
   standalone: true,
   imports: [
     FormsModule,
@@ -16,11 +16,9 @@ import { AuthService } from '../../services/auth.service';
     MatCardModule,
     RouterLink,
   ],
-
   templateUrl: './register.html',
   styleUrl: './register.css',
 })
-
 export class RegisterComponent {
   fullName: string = '';
   email: string = '';
@@ -38,18 +36,19 @@ export class RegisterComponent {
     this.successMessage = '';
     this.isLoading = true;
 
-    this.authService.register(this.fullName, this.email, this.password).subscribe(
-      {
-        next: () => {
-          this.successMessage = 'Cuenta creada. Inicie sesion';
-          this.isLoading = true;
-          setTimeout(()=> this.router.navigate(['/login']), 1500);
-        },
-
-        error: err => {
-          this.errorMessage = err.message?.message || 'Error al registrar. Intente de nuevo';
-          this.isLoading = false;
-        }
-      });
+    this.authService.register(this.fullName, this.email, this.password).subscribe({
+      next: () => {
+        this.successMessage = 'Cuenta creada. Inicie sesion';
+        this.isLoading = false;
+        setTimeout(() => this.router.navigate(['/login']), 1500);
+      },
+      error: (err) => {
+        this.errorMessage =
+          err?.error?.message ||
+          (typeof err?.error === 'string' ? err.error : '') ||
+          'Error al registrar. Intente de nuevo';
+        this.isLoading = false;
+      },
+    });
   }
 }

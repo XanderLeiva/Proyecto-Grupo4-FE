@@ -1,4 +1,3 @@
-
 import { AuthService } from '../../services/auth.service';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +5,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { Router, RouterLink } from '@angular/router';
-
 
 @Component({
   selector: 'app-login',
@@ -20,7 +18,6 @@ export class LoginComponent {
   password: string = '';
 
   errorMessage: string = '';
-
   isLoading: boolean = false;
 
   constructor(
@@ -34,11 +31,14 @@ export class LoginComponent {
 
     this.authService.login(this.email, this.password).subscribe({
       next: (response) => {
+        this.authService.saveToken(response.token);
+        this.isLoading = false;
         const rol = this.authService.getRol();
         this.router.navigate([rol === 'personal de salud' ? '/agenda' : '/citas']);
       },
-      error: () => {
-        this.errorMessage = 'Credenciales Invalidas. Intente de nuevo';
+      error: (err) => {
+        this.errorMessage =
+          err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
         this.isLoading = false;
       },
     });
