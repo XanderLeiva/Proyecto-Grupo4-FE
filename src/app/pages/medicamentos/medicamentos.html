@@ -1,0 +1,61 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Medicamentos</h1>
+    <nav class="menu">
+      <a mat-button routerLink="/agenda">Agenda</a>
+      <a mat-button routerLink="/medicamentos">Medicamentos</a>
+      <a mat-button routerLink="/inventario">Inventario</a>
+      <a mat-button routerLink="/recetas">Recetas</a>
+      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
+    </nav>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>Nuevo medicamento</mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput [(ngModel)]="nombre">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Dosis (mg)</mat-label>
+        <input matInput type="number" min="0" [(ngModel)]="dosis">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descripcion</mat-label>
+        <textarea matInput rows="2" [(ngModel)]="descripcion"></textarea>
+      </mat-form-field>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="onRegistrar()" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : 'Registrar' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  @if (medicamentos.length === 0) {
+    <p class="empty">No hay medicamentos registrados.</p>
+  }
+
+  @for (m of medicamentos; track m.id) {
+    <mat-card class="item-card">
+      <mat-card-content>
+        <h3>{{ m.nombre }} - {{ m.dosis }} mg</h3>
+        <p>{{ m.descripcion }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+</div>
