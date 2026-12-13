@@ -1,5 +1,5 @@
 import { AuthService } from '../../services/auth.service';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,6 +23,7 @@ export class LoginComponent {
   constructor(
     private authService: AuthService,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   onLogin() {
@@ -33,13 +34,17 @@ export class LoginComponent {
       next: (response) => {
         this.authService.saveToken(response.token);
         this.isLoading = false;
+        this.cdr.detectChanges();
+
         const rol = this.authService.getRol();
-        this.router.navigate([rol === 'personal de salud' ? '/agenda' : '/citas']);
+        this.router.navigate([
+          rol === 'personal de salud' || rol === 'administrador' ? '/agenda' : '/citas',
+        ]);
       },
       error: (err) => {
-        this.errorMessage =
-          err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
+        this.errorMessage = err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
         this.isLoading = false;
+        this.cdr.detectChanges();
       },
     });
   }
