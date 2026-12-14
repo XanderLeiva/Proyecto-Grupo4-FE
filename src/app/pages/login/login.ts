@@ -1,12 +1,10 @@
-
 import { AuthService } from '../../services/auth.service';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { Router, RouterLink } from '@angular/router';
-
 
 @Component({
   selector: 'app-login',
@@ -20,12 +18,12 @@ export class LoginComponent {
   password: string = '';
 
   errorMessage: string = '';
-
   isLoading: boolean = false;
 
   constructor(
     private authService: AuthService,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   onLogin() {
@@ -33,13 +31,32 @@ export class LoginComponent {
     this.isLoading = true;
 
     this.authService.login(this.email, this.password).subscribe({
-      next: (response) => {
-        const rol = this.authService.getRol();
-        this.router.navigate([rol === 'personal de salud' ? '/agenda' : '/citas']);
-      },
-      error: () => {
-        this.errorMessage = 'Credenciales Invalidas. Intente de nuevo';
+      next: (response: any) => {
+        const token = response?.token ?? response?.Token;
+        if (!token) {
+          this.errorMessage = 'El servidor no devolvió un token válido.';
+          this.isLoading = false;
+          this.cdr?.detectChanges();
+          return;
+        }
+
+        this.authService.saveToken(token);
         this.isLoading = false;
+
+        const rol = (this.authService.getRol() ?? '').toLowerCase();
+        if (rol === 'administrador') {
+          this.router.navigate(['/gestion-salud']);
+        } else if (rol === 'personal de salud') {
+          this.router.navigate(['/agenda']);
+        } else {
+          this.router.navigate(['/citas']);
+        }
+      },
+      error: (err) => {
+        this.errorMessage =
+          err?.error?.message || err?.error?.mensaje || 'Credenciales inválidas. Intente de nuevo.';
+        this.isLoading = false;
+        this.cdr?.detectChanges();
       },
     });
   }

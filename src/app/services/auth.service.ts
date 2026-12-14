@@ -9,7 +9,7 @@ import { LoginResponse , RegisterResponse} from '../models/user.model';
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:5185/api/Auth';
+  private apiUrl = 'http://localhost:5193/api/Auth';
 
   constructor(private http: HttpClient) { }
 

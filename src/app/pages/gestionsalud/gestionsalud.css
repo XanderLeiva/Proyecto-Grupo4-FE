@@ -1,0 +1,51 @@
+.gestion-container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.grid-dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.campo {
+  width: 100%;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.fila-inline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.item-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+  gap: 12px;
+}
+
+.codigo-id {
+  font-size: 12px;
+  color: #555;
+  word-break: break-all;
+}
+
+.mensaje-ok {
+  color: #1b5e20;
+  font-weight: 500;
+}
+
+.mensaje-error {
+  color: #b71c1c;
+  font-weight: 500;
+}
