@@ -43,7 +43,7 @@ export class LoginComponent {
         this.authService.saveToken(token);
         this.isLoading = false;
 
-        const rol = (this.authService.getRol() ?? '').toLowerCase();
+        const rol = (this.authService.getRol() ?? '').trim().toLowerCase();
         if (rol === 'administrador') {
           this.router.navigate(['/gestion-salud']);
         } else if (rol === 'personal de salud') {
@@ -52,12 +52,12 @@ export class LoginComponent {
           this.router.navigate(['/citas']);
         }
       },
-
       error: (err) => {
-        this.errorMessage = err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
+        this.errorMessage =
+          err?.error?.message || err?.error?.mensaje || 'Credenciales inválidas. Intente de nuevo.';
         this.isLoading = false;
-        this.cdr.detectChanges();
-      },
-    });
+        this.cdr?.detectChanges();
+
+    };
   }
 }

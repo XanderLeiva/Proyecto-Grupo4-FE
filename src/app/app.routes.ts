@@ -9,23 +9,14 @@ import { MedicamentosComponent } from './pages/medicamentos/medicamentos';
 import { InventarioComponent } from './pages/inventario/inventario';
 import { RecetasComponent } from './pages/recetas/recetas';
 import { MisRecetasComponent } from './pages/mis-recetas/mis-recetas';
-import { UsuariosComponent } from './pages/usuarios/usuarios';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
   { path: 'citas', component: CitasComponent, canActivate: [authGuard, rolGuard(['paciente'])] },
-  {
-    path: 'agenda',
-    component: AgendaComponent,
-    canActivate: [authGuard, rolGuard(['personal de salud'])],
-  },
-  {
-    path: 'gestion-salud',
-    component: GestionSaludComponent,
-    canActivate: [authGuard, rolGuard(['administrador', 'personal de salud'])],
-  },
+  { path: 'agenda', component: AgendaComponent, canActivate: [authGuard, rolGuard(['personal de salud'])], },
+  { path: 'gestion-salud', component: GestionSaludComponent, canActivate: [authGuard, rolGuard(['administrador', 'personal de salud'])],},
   {
     path: 'citas',
     component: CitasComponent,
@@ -55,11 +46,6 @@ export const routes: Routes = [
     path: 'mis-recetas',
     component: MisRecetasComponent,
     canActivate: [authGuard, rolGuard(['paciente'])],
-  },
-  {
-    path: 'usuarios',
-    component: UsuariosComponent,
-    canActivate: [authGuard, rolGuard(['administrador'])],
   },
   { path: '**', redirectTo: '/login' },
 ];
