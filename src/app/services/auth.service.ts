@@ -9,10 +9,7 @@ import { LoginResponse, RegisterResponse, UserSession } from '../models/user.mod
 export class AuthService {
   private apiUrl = 'http://localhost:5193/api/Auth';
 
-  private apiUrl = 'http://localhost:5193/api/Auth';
-
   constructor(private http: HttpClient) { }
-  constructor(private http: HttpClient) {}
 
   // POST /api/Auth/register
   register(fullName: string, email: string, password: string): Observable<RegisterResponse> {

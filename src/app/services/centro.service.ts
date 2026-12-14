@@ -71,9 +71,10 @@ export class CentroService {
     });
   }
 
-  // CENTROS DE SALUD
   obtenerCentros(): Observable<CentroSalud[]> {
-    return this.http.get<CentroSalud[]>(`${this.apiUrl}/CentroSalud`);
+    return this.http.get<CentroSalud[]>(`${this.apiUrl}/CentroSalud`, {
+      headers: this.getHeaders(),
+    });
   }
 
   crearCentro(datos: CrearCentroSaludDto): Observable<{ mensaje: string; id: string }> {
@@ -110,9 +111,10 @@ export class CentroService {
     });
   }
 
-  // HORARIOS
   obtenerHorariosPorCentro(idCentro: string): Observable<HorarioSalud[]> {
-    return this.http.get<HorarioSalud[]>(`${this.apiUrl}/HorariosSalud/centro/${idCentro}`);
+    return this.http.get<HorarioSalud[]>(`${this.apiUrl}/HorariosSalud/centro/${idCentro}`, {
+      headers: this.getHeaders(),
+    });
   }
 
   crearHorario(datos: {
@@ -143,9 +145,10 @@ export class CentroService {
     });
   }
 
-  // SERVICIOS MEDICOS (coleccion ServiciosMSalud en backend)
   obtenerServiciosPorCentro(centroSaludId: string): Observable<ServicioSalud[]> {
-    return this.http.get<ServicioSalud[]>(`${this.apiUrl}/CentroSalud/${centroSaludId}/servicios`);
+    return this.http.get<ServicioSalud[]>(`${this.apiUrl}/CentroSalud/${centroSaludId}/servicios`, {
+      headers: this.getHeaders(),
+    });
   }
 
   crearServicio(datos: CrearServicioSaludDto): Observable<{ mensaje: string; id: string }> {
@@ -168,7 +171,6 @@ export class CentroService {
     });
   }
 
-  // PERSONAL DE SALUD EN CENTRO
   obtenerPersonalPorCentro(centroSaludId: string): Observable<AsignacionPersonalSalud[]> {
     return this.http.get<AsignacionPersonalSalud[]>(
       `${this.apiUrl}/CentroSalud/${centroSaludId}/personal`,

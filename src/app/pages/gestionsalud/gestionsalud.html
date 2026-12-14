@@ -1,5 +1,4 @@
 <div class="gestion-container">
-  <!-- SELECTOR DE CENTRO Y AVISO DE MODO -->
   <mat-card>
     <mat-card-header>
       <mat-card-title>
@@ -34,7 +33,6 @@
     </mat-card-content>
   </mat-card>
 
-  <!-- CENTROS DE SALUD -->
   <mat-card>
     <mat-card-header>
       <mat-card-title>
@@ -47,7 +45,7 @@
     </mat-card-header>
     <mat-card-content>
       @if (esAdmin) {
-        <form (ngSubmit)="guardarCentro()">
+        <form #fCentro="ngForm" (ngSubmit)="guardarCentro()">
           <div class="fila-inline">
             <mat-form-field appearance="outline" class="campo">
               <mat-label>Nombre del centro</mat-label>
@@ -88,7 +86,7 @@
           }
 
           <div class="acciones-fila">
-            <button mat-raised-button color="primary" type="submit">
+            <button mat-raised-button color="primary" type="submit" [disabled]="fCentro.invalid">
               {{ editandoCentroId ? 'Guardar Cambios' : 'Crear Centro' }}
             </button>
             @if (editandoCentroId) {
@@ -130,7 +128,6 @@
     </mat-card-content>
   </mat-card>
 
-  <!-- SERVICIOS Y PERSONAL DEL CENTRO SELECCIONADO -->
   <div class="grid-dos">
     <mat-card>
       <mat-card-header>
@@ -138,7 +135,7 @@
       </mat-card-header>
       <mat-card-content>
         @if (esAdmin) {
-          <form (ngSubmit)="guardarServicio()">
+          <form #fServicio="ngForm" (ngSubmit)="guardarServicio()">
             <mat-form-field appearance="outline" class="campo">
               <mat-label>Nombre del servicio</mat-label>
               <input matInput name="nombreServicio" [(ngModel)]="nuevoServicio.nombre" required />
@@ -149,9 +146,31 @@
               <input matInput name="descServicio" [(ngModel)]="nuevoServicio.descripcion" required />
             </mat-form-field>
 
-            <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
-              Agregar Servicio
-            </button>
+            @if (editandoServicioId) {
+              <mat-form-field appearance="outline" class="campo">
+                <mat-label>Estado</mat-label>
+                <mat-select name="estadoServicio" [(ngModel)]="nuevoServicio.estaActivo">
+                  <mat-option [value]="true">Activo</mat-option>
+                  <mat-option [value]="false">Inactivo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            }
+
+            <div class="acciones-fila">
+              <button
+                mat-raised-button
+                color="primary"
+                type="submit"
+                [disabled]="!centroSeleccionadoId || fServicio.invalid"
+              >
+                {{ editandoServicioId ? 'Guardar Cambios' : 'Agregar Servicio' }}
+              </button>
+              @if (editandoServicioId) {
+                <button mat-stroked-button type="button" (click)="cancelarEdicionServicio()">
+                  Cancelar
+                </button>
+              }
+            </div>
           </form>
 
           <hr />
@@ -165,9 +184,12 @@
             </div>
 
             @if (esAdmin) {
-              <button mat-button color="warn" type="button" (click)="eliminarServicio(srv.id)">
-                Eliminar
-              </button>
+              <div class="acciones-fila">
+                <button mat-button type="button" (click)="prepararEdicionServicio(srv)">Editar</button>
+                <button mat-button color="warn" type="button" (click)="eliminarServicio(srv.id)">
+                  Eliminar
+                </button>
+              </div>
             }
           </div>
         } @empty {
@@ -182,7 +204,7 @@
       </mat-card-header>
       <mat-card-content>
         @if (esAdmin) {
-          <form (ngSubmit)="asignarPersonal()">
+          <form #fPersonal="ngForm" (ngSubmit)="asignarPersonal()">
             <mat-form-field appearance="outline" class="campo">
               <mat-label>ID Personal de Salud</mat-label>
               <input matInput name="personalId" [(ngModel)]="nuevaAsignacion.personalSaludId" required />
@@ -199,7 +221,12 @@
               />
             </mat-form-field>
 
-            <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="!centroSeleccionadoId || fPersonal.invalid"
+            >
               Asignar Personal
             </button>
           </form>
@@ -229,14 +256,13 @@
     </mat-card>
   </div>
 
-  <!-- HORARIOS DEL CENTRO SELECCIONADO -->
   <mat-card>
     <mat-card-header>
       <mat-card-title>Horarios de Atención</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       @if (esAdmin) {
-        <form (ngSubmit)="crearHorario()">
+        <form #fHorario="ngForm" (ngSubmit)="crearHorario()">
           <div class="fila-inline">
             <mat-form-field appearance="outline" class="campo">
               <mat-label>Servicio</mat-label>
@@ -294,7 +320,12 @@
             />
           </mat-form-field>
 
-          <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="!centroSeleccionadoId || fHorario.invalid"
+          >
             Crear Horario
           </button>
         </form>

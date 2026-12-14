@@ -37,6 +37,7 @@ export class GestionSaludComponent implements OnInit {
   esAdmin = false;
   centroSeleccionadoId = '';
   editandoCentroId: string | null = null;
+  editandoServicioId: string | null = null;
   mensajeExito = '';
   mensajeError = '';
 
@@ -52,6 +53,7 @@ export class GestionSaludComponent implements OnInit {
   nuevoServicio = {
     nombre: '',
     descripcion: '',
+    estaActivo: true,
   };
 
   nuevaAsignacion = {
@@ -88,6 +90,11 @@ export class GestionSaludComponent implements OnInit {
     return err?.error?.mensaje || err?.error?.message || fallback;
   }
 
+  private mostrarError(err: any, fallback: string): void {
+    this.mensajeError = this.extraerError(err, fallback);
+    this.cdr.detectChanges();
+  }
+
   nombreServicioPorId(id: string): string {
     return this.servicios.find((s) => s.id === id)?.nombre ?? id;
   }
@@ -111,10 +118,7 @@ export class GestionSaludComponent implements OnInit {
         }
         this.cdr.detectChanges();
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(err, 'No se pudieron cargar los centros de salud.');
-        this.cdr.detectChanges();
-      },
+      error: (err) => this.mostrarError(err, 'No se pudieron cargar los centros de salud.'),
     });
   }
 
@@ -130,6 +134,11 @@ export class GestionSaludComponent implements OnInit {
       telefono: this.formCentro.telefono.trim(),
     };
 
+    if (Object.values(payloadBase).some((valor) => !valor)) {
+      this.mensajeError = 'Complete todos los campos del centro.';
+      return;
+    }
+
     if (this.editandoCentroId) {
       const idEditado = this.editandoCentroId;
       this.centroService
@@ -143,10 +152,7 @@ export class GestionSaludComponent implements OnInit {
             this.cancelarEdicionCentro();
             this.cargarCentros(idEditado);
           },
-          error: (err) => {
-            this.mensajeError = this.extraerError(err, 'Error al actualizar el centro.');
-            this.cdr.detectChanges();
-          },
+          error: (err) => this.mostrarError(err, 'Error al actualizar el centro.'),
         });
     } else {
       this.centroService.crearCentro(payloadBase).subscribe({
@@ -155,10 +161,7 @@ export class GestionSaludComponent implements OnInit {
           this.resetFormCentro();
           this.cargarCentros(res.id);
         },
-        error: (err) => {
-          this.mensajeError = this.extraerError(err, 'Error al crear el centro.');
-          this.cdr.detectChanges();
-        },
+        error: (err) => this.mostrarError(err, 'Error al crear el centro.'),
       });
     }
   }
@@ -206,15 +209,12 @@ export class GestionSaludComponent implements OnInit {
           res?.mensaje || (centro.estaActivo ? 'Centro desactivado.' : 'Centro reactivado.');
         this.cargarCentros(this.centroSeleccionadoId);
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(err, 'No se pudo cambiar el estado del centro.');
-        this.cdr.detectChanges();
-      },
+      error: (err) => this.mostrarError(err, 'No se pudo cambiar el estado del centro.'),
     });
   }
 
   eliminarCentro(centro: CentroSalud): void {
-    if (!this.esAdmin) return;
+    if (!this.esAdmin || !confirm(`¿Eliminar el centro "${centro.nombre}"?`)) return;
     this.limpiarMensajes();
     this.centroService.eliminarCentro(centro.id).subscribe({
       next: (res) => {
@@ -224,96 +224,146 @@ export class GestionSaludComponent implements OnInit {
         }
         this.cargarCentros();
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(
+      error: (err) =>
+        this.mostrarError(
           err,
           'No se pudo eliminar el centro (verifica si tiene servicios asociados).',
-        );
-        this.cdr.detectChanges();
-      },
+        ),
     });
   }
 
   onCambiarCentro(): void {
     this.limpiarMensajes();
+    this.cancelarEdicionServicio();
     this.nuevoHorario.servicioSaludId = '';
     this.cargarDatosDelCentro();
   }
 
   cargarDatosDelCentro(): void {
-    if (!this.centroSeleccionadoId) return;
+    const id = this.centroSeleccionadoId;
+    if (!id) return;
 
-    this.centroService.obtenerServiciosPorCentro(this.centroSeleccionadoId).subscribe({
+    this.servicios = [];
+    this.horarios = [];
+    this.personalAsignado = [];
+
+    this.centroService.obtenerServiciosPorCentro(id).subscribe({
       next: (srv) => {
+        if (id !== this.centroSeleccionadoId) return;
         this.servicios = srv;
-        if (this.servicios.length > 0 && !this.nuevoHorario.servicioSaludId) {
-          this.nuevoHorario.servicioSaludId = this.servicios[0].id;
+        if (!srv.some((s) => s.id === this.nuevoHorario.servicioSaludId)) {
+          this.nuevoHorario.servicioSaludId = srv[0]?.id ?? '';
         }
         this.cdr.detectChanges();
       },
+      error: (err) => this.mostrarError(err, 'No se pudieron cargar los servicios.'),
     });
 
-    this.centroService.obtenerHorariosPorCentro(this.centroSeleccionadoId).subscribe({
+    this.centroService.obtenerHorariosPorCentro(id).subscribe({
       next: (hr) => {
+        if (id !== this.centroSeleccionadoId) return;
         this.horarios = hr;
         this.cdr.detectChanges();
       },
+      error: (err) => this.mostrarError(err, 'No se pudieron cargar los horarios.'),
     });
 
-    this.centroService.obtenerPersonalPorCentro(this.centroSeleccionadoId).subscribe({
+    this.centroService.obtenerPersonalPorCentro(id).subscribe({
       next: (per) => {
+        if (id !== this.centroSeleccionadoId) return;
         this.personalAsignado = per;
         this.cdr.detectChanges();
       },
+      error: (err) => this.mostrarError(err, 'No se pudo cargar el personal.'),
     });
   }
 
   guardarServicio(): void {
     if (!this.esAdmin) return;
     this.limpiarMensajes();
-    this.centroService
-      .crearServicio({
-        centroSaludId: this.centroSeleccionadoId,
-        nombre: this.nuevoServicio.nombre.trim(),
-        descripcion: this.nuevoServicio.descripcion.trim(),
-        estaActivo: true,
-      })
-      .subscribe({
+
+    const datos = {
+      centroSaludId: this.centroSeleccionadoId,
+      nombre: this.nuevoServicio.nombre.trim(),
+      descripcion: this.nuevoServicio.descripcion.trim(),
+      estaActivo: this.nuevoServicio.estaActivo,
+    };
+
+    if (!datos.nombre || !datos.descripcion) {
+      this.mensajeError = 'Complete el nombre y la descripción del servicio.';
+      return;
+    }
+
+    if (this.editandoServicioId) {
+      const id = this.editandoServicioId;
+      this.centroService.actualizarServicio(id, { id, ...datos }).subscribe({
         next: (res) => {
-          this.mensajeExito = `Servicio creado (ID: ${res.id}).`;
-          this.nuevoServicio = { nombre: '', descripcion: '' };
+          this.mensajeExito = res?.mensaje || 'Servicio actualizado.';
+          this.cancelarEdicionServicio();
           this.cargarDatosDelCentro();
         },
-        error: (err) => {
-          this.mensajeError = this.extraerError(err, 'Error al crear servicio.');
-          this.cdr.detectChanges();
-        },
+        error: (err) => this.mostrarError(err, 'Error al actualizar el servicio.'),
       });
+    } else {
+      this.centroService.crearServicio(datos).subscribe({
+        next: (res) => {
+          this.mensajeExito = res?.mensaje || `Servicio creado (ID: ${res.id}).`;
+          this.cancelarEdicionServicio();
+          this.cargarDatosDelCentro();
+        },
+        error: (err) => this.mostrarError(err, 'Error al crear servicio.'),
+      });
+    }
+  }
+
+  prepararEdicionServicio(servicio: ServicioSalud): void {
+    if (!this.esAdmin) return;
+    this.limpiarMensajes();
+    this.editandoServicioId = servicio.id;
+    this.nuevoServicio = {
+      nombre: servicio.nombre,
+      descripcion: servicio.descripcion,
+      estaActivo: servicio.estaActivo,
+    };
+  }
+
+  cancelarEdicionServicio(): void {
+    this.editandoServicioId = null;
+    this.nuevoServicio = { nombre: '', descripcion: '', estaActivo: true };
   }
 
   eliminarServicio(id: string): void {
-    if (!this.esAdmin) return;
+    if (!this.esAdmin || !confirm('¿Eliminar este servicio?')) return;
     this.limpiarMensajes();
     this.centroService.eliminarServicio(id).subscribe({
       next: () => {
         this.mensajeExito = 'Servicio eliminado.';
+        if (this.editandoServicioId === id) {
+          this.cancelarEdicionServicio();
+        }
         this.cargarDatosDelCentro();
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(err, 'Error al eliminar servicio.');
-        this.cdr.detectChanges();
-      },
+      error: (err) => this.mostrarError(err, 'Error al eliminar servicio.'),
     });
   }
 
   asignarPersonal(): void {
     if (!this.esAdmin) return;
     this.limpiarMensajes();
+
+    const personalSaludId = this.nuevaAsignacion.personalSaludId.trim();
+    const rolEnCentro = this.nuevaAsignacion.rolEnCentro.trim();
+
+    if (!personalSaludId || !rolEnCentro) {
+      this.mensajeError = 'Complete el ID del personal y su rol.';
+      return;
+    }
+
     this.centroService
       .asignarPersonal({
         centroSaludId: this.centroSeleccionadoId,
-        personalSaludId: this.nuevaAsignacion.personalSaludId.trim(),
-        rolEnCentro: this.nuevaAsignacion.rolEnCentro.trim(),
+        personalSaludId,
+        rolEnCentro,
         estaActivo: true,
       })
       .subscribe({
@@ -322,65 +372,74 @@ export class GestionSaludComponent implements OnInit {
           this.nuevaAsignacion = { personalSaludId: '', rolEnCentro: '' };
           this.cargarDatosDelCentro();
         },
-        error: (err) => {
-          this.mensajeError = this.extraerError(err, 'Error al asignar personal.');
-          this.cdr.detectChanges();
-        },
+        error: (err) => this.mostrarError(err, 'Error al asignar personal.'),
       });
   }
 
   removerPersonal(asignacionId: string): void {
-    if (!this.esAdmin) return;
+    if (!this.esAdmin || !confirm('¿Desvincular a esta persona del centro?')) return;
     this.limpiarMensajes();
     this.centroService.removerPersonal(asignacionId).subscribe({
       next: () => {
         this.mensajeExito = 'Personal desvinculado.';
         this.cargarDatosDelCentro();
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(err, 'Error al desvincular personal.');
-        this.cdr.detectChanges();
-      },
+      error: (err) => this.mostrarError(err, 'Error al desvincular personal.'),
     });
   }
 
   crearHorario(): void {
     if (!this.esAdmin) return;
     this.limpiarMensajes();
+
+    const horaInicio = this.nuevoHorario.horaInicio.trim();
+    const horaFin = this.nuevoHorario.horaFin.trim();
+    const capacidadDiaria = Number(this.nuevoHorario.capacidadDiaria);
+    const formatoHora = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+    if (!formatoHora.test(horaInicio) || !formatoHora.test(horaFin)) {
+      this.mensajeError = 'Las horas deben tener el formato HH:mm.';
+      return;
+    }
+
+    if (horaFin <= horaInicio) {
+      this.mensajeError = 'La hora de fin debe ser posterior a la de inicio.';
+      return;
+    }
+
+    if (!Number.isInteger(capacidadDiaria) || capacidadDiaria < 1 || capacidadDiaria > 500) {
+      this.mensajeError = 'La capacidad diaria debe ser un número entre 1 y 500.';
+      return;
+    }
+
     this.centroService
       .crearHorario({
         centroSaludId: this.centroSeleccionadoId,
         servicioSaludId: this.nuevoHorario.servicioSaludId,
         diaSemana: this.nuevoHorario.diaSemana,
-        horaInicio: this.nuevoHorario.horaInicio.trim(),
-        horaFin: this.nuevoHorario.horaFin.trim(),
-        capacidadDiaria: Number(this.nuevoHorario.capacidadDiaria),
+        horaInicio,
+        horaFin,
+        capacidadDiaria,
         estaActivo: true,
       })
       .subscribe({
         next: () => {
-          this.mensajeExito = 'Horario creado con día normalizado.';
+          this.mensajeExito = 'Horario creado.';
           this.cargarDatosDelCentro();
         },
-        error: (err) => {
-          this.mensajeError = this.extraerError(err, 'Error al crear horario.');
-          this.cdr.detectChanges();
-        },
+        error: (err) => this.mostrarError(err, 'Error al crear horario.'),
       });
   }
 
   eliminarHorario(id: string): void {
-    if (!this.esAdmin) return;
+    if (!this.esAdmin || !confirm('¿Eliminar este horario?')) return;
     this.limpiarMensajes();
     this.centroService.eliminarHorario(id).subscribe({
       next: () => {
         this.mensajeExito = 'Horario eliminado.';
         this.cargarDatosDelCentro();
       },
-      error: (err) => {
-        this.mensajeError = this.extraerError(err, 'Error al eliminar horario.');
-        this.cdr.detectChanges();
-      },
+      error: (err) => this.mostrarError(err, 'Error al eliminar horario.'),
     });
   }
 }
