@@ -15,7 +15,14 @@ import { ServicioSalud } from '../../models/serviciosalud.model';
 @Component({
   selector: 'app-citas',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
+  imports: [
+    FormsModule,
+    RouterLink,
+    MatInputModule,
+    MatButtonModule,
+    MatCardModule,
+    MatSelectModule,
+  ],
   templateUrl: './citas.html',
   styleUrl: './citas.css',
 })
@@ -145,6 +152,16 @@ export class CitasComponent implements OnInit {
     return this.serviciosCatalogo.find((s) => s.id === idOrNombre)?.nombre ?? idOrNombre;
   }
 
+  private formatearFecha(valor: string | Date): string {
+    if (typeof valor === 'string') {
+      return valor.substring(0, 10);
+    }
+    const y = valor.getFullYear();
+    const m = String(valor.getMonth() + 1).padStart(2, '0');
+    const d = String(valor.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
   onSolicitar(): void {
     this.mensajeError = '';
     this.mensajeExito = '';
@@ -160,8 +177,8 @@ export class CitasComponent implements OnInit {
     this.citaService
       .solicitar({
         idCentro: this.idCentro,
-        servicio: this.servicio,
-        fecha: this.fecha,
+        servicio: this.nombreServicio(this.servicio),
+        fecha: this.formatearFecha(this.fecha),
       })
       .subscribe({
         next: (nueva) => {

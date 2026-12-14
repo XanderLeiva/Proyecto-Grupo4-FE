@@ -52,21 +52,7 @@ export class LoginComponent {
           this.router.navigate(['/citas']);
         }
       },
-      error: (err) => {
-        this.errorMessage =
-          err?.error?.message || err?.error?.mensaje || 'Credenciales inválidas. Intente de nuevo.';
-        this.isLoading = false;
-        this.cdr?.detectChanges();
-      next: (response) => {
-        this.authService.saveToken(response.token);
-        this.isLoading = false;
-        this.cdr.detectChanges();
 
-        const rol = this.authService.getRol();
-        this.router.navigate([
-          rol === 'personal de salud' || rol === 'administrador' ? '/agenda' : '/citas',
-        ]);
-      },
       error: (err) => {
         this.errorMessage = err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
         this.isLoading = false;
