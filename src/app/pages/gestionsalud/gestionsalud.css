@@ -25,6 +25,13 @@
   gap: 12px;
 }
 
+.acciones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 .item-lista {
   display: flex;
   justify-content: space-between;
@@ -49,3 +56,4 @@
   color: #b71c1c;
   font-weight: 500;
 }
+

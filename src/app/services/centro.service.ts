@@ -19,6 +19,18 @@ export const DIAS_SEMANA_VALIDOS = [
   'domingo',
 ] as const;
 
+export interface CrearCentroSaludDto {
+  nombre: string;
+  direccion: string;
+  municipio: string;
+  departamento: string;
+  telefono: string;
+}
+
+export interface ActualizarCentroSaludDto extends CrearCentroSaludDto {
+  estaActivo: boolean;
+}
+
 export function normalizarDiaSemana(dia: string): string {
   return (dia ?? '').trim().toLowerCase();
 }
@@ -59,59 +71,52 @@ export class CentroService {
     });
   }
 
-  // GET /api/CentroSalud (anonimo)
   obtenerCentros(): Observable<CentroSalud[]> {
-    return this.http.get<CentroSalud[]>(`${this.apiUrl}/CentroSalud`);
-  }
-
-  // GET /api/HorariosSalud/centro/{id} (anonimo)
-  obtenerHorariosPorCentro(idCentro: string): Observable<HorarioSalud[]> {
-    return this.http.get<HorarioSalud[]>(`${this.apiUrl}/HorariosSalud/centro/${idCentro}`);
-  }
-
-  // SERVICIOS MEDICOS (coleccion ServiciosMSalud en backend)
-  obtenerServiciosPorCentro(centroSaludId: string): Observable<ServicioSalud[]> {
-    return this.http.get<ServicioSalud[]>(`${this.apiUrl}/CentroSalud/${centroSaludId}/servicios`);
-  }
-
-  crearServicio(datos: CrearServicioSaludDto): Observable<{ mensaje: string; id: string }> {
-    return this.http.post<{ mensaje: string; id: string }>(
-      `${this.apiUrl}/CentroSalud/servicios`,
-      datos,
-      { headers: this.getHeaders() },
-    );
-  }
-
-  eliminarServicio(id: string): Observable<{ mensaje: string }> {
-    return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/servicios/${id}`, {
+    return this.http.get<CentroSalud[]>(`${this.apiUrl}/CentroSalud`, {
       headers: this.getHeaders(),
     });
   }
 
-  // PERSONAL DE SALUD EN CENTRO
-  obtenerPersonalPorCentro(centroSaludId: string): Observable<AsignacionPersonalSalud[]> {
-    return this.http.get<AsignacionPersonalSalud[]>(
-      `${this.apiUrl}/CentroSalud/${centroSaludId}/personal`,
+  crearCentro(datos: CrearCentroSaludDto): Observable<{ mensaje: string; id: string }> {
+    return this.http.post<{ mensaje: string; id: string }>(`${this.apiUrl}/CentroSalud`, datos, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  actualizarCentro(id: string, datos: ActualizarCentroSaludDto): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/${id}`, datos, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  desactivarCentro(id: string): Observable<{ mensaje: string }> {
+    return this.http.patch<{ mensaje: string }>(
+      `${this.apiUrl}/CentroSalud/${id}/desactivar`,
+      {},
       { headers: this.getHeaders() },
     );
   }
 
-  asignarPersonal(datos: AsignarPersonalCentroDto): Observable<{ mensaje: string; id: string }> {
-    return this.http.post<{ mensaje: string; id: string }>(
-      `${this.apiUrl}/CentroSalud/personal`,
-      datos,
+  reactivarCentro(id: string): Observable<{ mensaje: string }> {
+    return this.http.patch<{ mensaje: string }>(
+      `${this.apiUrl}/CentroSalud/${id}/reactivar`,
+      {},
       { headers: this.getHeaders() },
     );
   }
 
-  removerPersonal(asignacionId: string): Observable<{ mensaje: string }> {
-    return this.http.delete<{ mensaje: string }>(
-      `${this.apiUrl}/CentroSalud/personal/${asignacionId}`,
-      { headers: this.getHeaders() },
-    );
+  eliminarCentro(id: string): Observable<{ mensaje: string }> {
+    return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/${id}`, {
+      headers: this.getHeaders(),
+    });
   }
 
-  // HORARIOS (diaSemana en minusculas y con tilde)
+  obtenerHorariosPorCentro(idCentro: string): Observable<HorarioSalud[]> {
+    return this.http.get<HorarioSalud[]>(`${this.apiUrl}/HorariosSalud/centro/${idCentro}`, {
+      headers: this.getHeaders(),
+    });
+  }
+
   crearHorario(datos: {
     centroSaludId: string;
     servicioSaludId: string;
@@ -138,5 +143,53 @@ export class CentroService {
     return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/HorariosSalud/${id}`, {
       headers: this.getHeaders(),
     });
+  }
+
+  obtenerServiciosPorCentro(centroSaludId: string): Observable<ServicioSalud[]> {
+    return this.http.get<ServicioSalud[]>(`${this.apiUrl}/CentroSalud/${centroSaludId}/servicios`, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  crearServicio(datos: CrearServicioSaludDto): Observable<{ mensaje: string; id: string }> {
+    return this.http.post<{ mensaje: string; id: string }>(
+      `${this.apiUrl}/CentroSalud/servicios`,
+      datos,
+      { headers: this.getHeaders() },
+    );
+  }
+
+  actualizarServicio(id: string, datos: CrearServicioSaludDto): Observable<{ mensaje: string }> {
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/servicios/${id}`, datos, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  eliminarServicio(id: string): Observable<{ mensaje: string }> {
+    return this.http.delete<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/servicios/${id}`, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  obtenerPersonalPorCentro(centroSaludId: string): Observable<AsignacionPersonalSalud[]> {
+    return this.http.get<AsignacionPersonalSalud[]>(
+      `${this.apiUrl}/CentroSalud/${centroSaludId}/personal`,
+      { headers: this.getHeaders() },
+    );
+  }
+
+  asignarPersonal(datos: AsignarPersonalCentroDto): Observable<{ mensaje: string; id: string }> {
+    return this.http.post<{ mensaje: string; id: string }>(
+      `${this.apiUrl}/CentroSalud/personal`,
+      datos,
+      { headers: this.getHeaders() },
+    );
+  }
+
+  removerPersonal(asignacionId: string): Observable<{ mensaje: string }> {
+    return this.http.delete<{ mensaje: string }>(
+      `${this.apiUrl}/CentroSalud/personal/${asignacionId}`,
+      { headers: this.getHeaders() },
+    );
   }
 }
