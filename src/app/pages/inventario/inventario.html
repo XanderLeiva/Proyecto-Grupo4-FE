@@ -1,0 +1,101 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Inventario</h1>
+    <nav class="menu">
+      <a mat-button routerLink="/agenda">Agenda</a>
+      <a mat-button routerLink="/medicamentos">Medicamentos</a>
+      <a mat-button routerLink="/inventario">Inventario</a>
+      <a mat-button routerLink="/recetas">Recetas</a>
+      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
+    </nav>
+  </div>
+
+  <mat-card class="form-card">
+    <mat-card-header>Entrada de stock</mat-card-header>
+
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Medicamento</mat-label>
+        <mat-select [(ngModel)]="idMedicamento">
+          @for (m of medicamentos; track m.id) {
+            <mat-option [value]="m.id">{{ m.nombre }} - {{ m.dosis }} mg</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Lote</mat-label>
+        <input matInput [(ngModel)]="lote">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha de vencimiento</mat-label>
+        <input matInput type="date" [(ngModel)]="fechaVencimiento" [min]="hoy">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cantidad</mat-label>
+        <input matInput type="number" min="1" step="1" [(ngModel)]="cantidad">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nivel minimo</mat-label>
+        <input matInput type="number" min="0" step="1" [(ngModel)]="nivelMinimo">
+      </mat-form-field>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="onEntrada()" [disabled]="cargando">
+        {{ cargando ? 'Guardando...' : 'Agregar stock' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-checkbox [(ngModel)]="soloStockBajo" (change)="cargarInventario()">
+    Ver solo stock bajo
+  </mat-checkbox>
+
+  @if (inventarios.length === 0) {
+    <p class="empty">No hay existencias para mostrar.</p>
+  }
+
+  @for (i of inventarios; track i.id) {
+    <mat-card class="item-card">
+      <mat-card-content>
+        <div class="item-header">
+          <h3>{{ nombreMedicamento(i.idMedicamento) }}</h3>
+          @if (i.stock <= i.nivelMinimo) {
+            <span class="estado alerta">Stock bajo</span>
+          }
+        </div>
+        <p>Lote: {{ i.lote }}</p>
+        <p>Vence: {{ i.fechaVencimiento.slice(0, 10) }}</p>
+        <p>Stock: {{ i.stock }} (minimo {{ i.nivelMinimo }})</p>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-stroked-button (click)="abrirAjuste(i)">Corregir stock</button>
+      </mat-card-actions>
+
+      @if (editando?.id === i.id) {
+        <mat-card-content>
+          <mat-form-field appearance="outline">
+            <mat-label>Nuevo stock</mat-label>
+            <input matInput type="number" min="0" step="1" [(ngModel)]="nuevoStock">
+          </mat-form-field>
+          <button mat-raised-button color="primary" (click)="onActualizar()">Guardar</button>
+          <button mat-button (click)="editando = null">Volver</button>
+        </mat-card-content>
+      }
+    </mat-card>
+  }
+
+</div>

@@ -17,15 +17,15 @@ export const authGuard: CanActivateFn = () => {
 // deja pasar solo a los roles indicados, ej: rolGuard(['paciente'])
 export const rolGuard =
   (rolesPermitidos: string[]): CanActivateFn =>
-  () => {
-    const authService = inject(AuthService);
-    const router = inject(Router);
+    () => {
+      const authService = inject(AuthService);
+      const router = inject(Router);
 
-    const rol = authService.getRol();
-    if (rol && rolesPermitidos.includes(rol)) {
-      return true;
-    }
+      const rol = authService.getRol();
+      if (rol && rolesPermitidos.includes(rol)) {
+        return true;
+      }
 
-    router.navigate(['/login']);
-    return false;
-  };
+      router.navigate(['/login']);
+      return false;
+    };

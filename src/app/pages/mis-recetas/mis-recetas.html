@@ -1,0 +1,33 @@
+<div class="contenedor">
+
+  <div class="header">
+    <h1>Mis recetas</h1>
+    <nav class="menu">
+      <a mat-button routerLink="/citas">Mis citas</a>
+      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
+    </nav>
+  </div>
+
+  @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+  }
+
+  @if (recetas.length === 0) {
+    <p class="empty">Aun no tienes recetas.</p>
+  }
+
+  @for (r of recetas; track r.id) {
+    <mat-card class="item-card">
+      <mat-card-content>
+        <div class="item-header">
+          <h3>{{ nombreMedicamento(r.idMedicamento) }}</h3>
+          <span [class]="'estado ' + r.estado">{{ r.estado }}</span>
+        </div>
+        <p>Centro: {{ nombreCentro(r.idCentro) }}</p>
+        <p>Entregado: {{ r.entregado }} de {{ r.cantidad }}</p>
+        <p>Fecha: {{ r.fechaRegistro.slice(0, 10) }}</p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+</div>
