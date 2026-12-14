@@ -13,7 +13,7 @@ import { CentroService, DIAS_SEMANA_VALIDOS } from '../../services/centro.servic
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-gestionsalud',
+  selector: 'app-gestion-salud',
   standalone: true,
   imports: [
     CommonModule,

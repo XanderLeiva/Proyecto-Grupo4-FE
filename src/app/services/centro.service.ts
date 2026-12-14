@@ -3,7 +3,10 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CentroSalud, HorarioSalud } from '../models/centro.model';
 import { CrearServicioSaludDto, ServicioSalud } from '../models/serviciosalud.model';
-import { AsignacionPersonalSalud, AsignarPersonalCentroDto } from '../models/asignacionpersonal.model';
+import {
+  AsignacionPersonalSalud,
+  AsignarPersonalCentroDto,
+} from '../models/asignacionpersonal.model';
 import { AuthService } from './auth.service';
 
 export const DIAS_SEMANA_VALIDOS = [
@@ -74,11 +77,9 @@ export class CentroService {
   }
 
   crearCentro(datos: CrearCentroSaludDto): Observable<{ mensaje: string; id: string }> {
-    return this.http.post<{ mensaje: string; id: string }>(
-      `${this.apiUrl}/CentroSalud`,
-      datos,
-      { headers: this.getHeaders() },
-    );
+    return this.http.post<{ mensaje: string; id: string }>(`${this.apiUrl}/CentroSalud`, datos, {
+      headers: this.getHeaders(),
+    });
   }
 
   actualizarCentro(id: string, datos: ActualizarCentroSaludDto): Observable<{ mensaje: string }> {
@@ -156,11 +157,9 @@ export class CentroService {
   }
 
   actualizarServicio(id: string, datos: CrearServicioSaludDto): Observable<{ mensaje: string }> {
-    return this.http.put<{ mensaje: string }>(
-      `${this.apiUrl}/CentroSalud/servicios/${id}`,
-      datos,
-      { headers: this.getHeaders() },
-    );
+    return this.http.put<{ mensaje: string }>(`${this.apiUrl}/CentroSalud/servicios/${id}`, datos, {
+      headers: this.getHeaders(),
+    });
   }
 
   eliminarServicio(id: string): Observable<{ mensaje: string }> {

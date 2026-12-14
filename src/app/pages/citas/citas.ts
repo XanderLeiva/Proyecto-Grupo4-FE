@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -15,7 +15,7 @@ import { ServicioSalud } from '../../models/serviciosalud.model';
 @Component({
   selector: 'app-citas',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
+  imports: [FormsModule, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
   templateUrl: './citas.html',
   styleUrl: './citas.css',
 })
@@ -94,7 +94,6 @@ export class CitasComponent implements OnInit {
     this.serviciosCatalogo = [];
   }
 
-  // al elegir un centro se cargan los servicios con horario activo y se asocian a su nombre
   onCentroChange() {
     this.servicio = '';
     this.servicios = [];
@@ -174,7 +173,6 @@ export class CitasComponent implements OnInit {
         error: (error) => {
           this.mensajeError =
             error.error?.mensaje ?? error.error?.message ?? 'No se pudo solicitar la cita';
-          // si el cupo se agoto, el backend manda las fechas cercanas con cupo
           if (this.mensajeError.includes('Fechas cercanas')) {
             this.fechasCercanas = this.mensajeError.match(/\d{4}-\d{2}-\d{2}/g) ?? [];
           }
