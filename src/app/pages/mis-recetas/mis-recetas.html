@@ -1,11 +1,9 @@
 <div class="contenedor">
 
+  <app-navbar />
+
   <div class="header">
     <h1>Mis recetas</h1>
-    <nav class="menu">
-      <a mat-button routerLink="/citas">Mis citas</a>
-      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
-    </nav>
   </div>
 
   @if (mensajeError) {

@@ -1,14 +1,9 @@
 <div class="contenedor">
 
+  <app-navbar />
+
   <div class="header">
     <h1>Medicamentos</h1>
-    <nav class="menu">
-      <a mat-button routerLink="/agenda">Agenda</a>
-      <a mat-button routerLink="/medicamentos">Medicamentos</a>
-      <a mat-button routerLink="/inventario">Inventario</a>
-      <a mat-button routerLink="/recetas">Recetas</a>
-      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
-    </nav>
   </div>
 
   <mat-card class="form-card">
@@ -39,7 +34,7 @@
     </mat-card-content>
 
     <mat-card-actions>
-      <button mat-raised-button color="primary" (click)="onRegistrar()" [disabled]="cargando">
+      <button mat-flat-button (click)="onRegistrar()" [disabled]="cargando">
         {{ cargando ? 'Guardando...' : 'Registrar' }}
       </button>
     </mat-card-actions>

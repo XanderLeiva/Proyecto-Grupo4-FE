@@ -1,0 +1,28 @@
+.barra {
+  background: var(--sg-superficie);
+  border-bottom: 1px solid var(--sg-borde);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.barra-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.marca { font-weight: 700; letter-spacing: 0.08em; color: var(--sg-primario-oscuro); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.enlaces a { --mat-button-text-label-text-color: var(--sg-texto-suave); }
+.enlaces a.activo {
+  --mat-button-text-label-text-color: var(--sg-primario-oscuro);
+  background: var(--sg-primario-claro);
+}
+.usuario { display: flex; align-items: center; gap: 12px; }
+.datos { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.nombre { font-size: 14px; font-weight: 600; }
+.rol { font-size: 11px; text-transform: capitalize; color: var(--sg-texto-suave); }
+@media (max-width: 700px) { .datos { display: none; } }

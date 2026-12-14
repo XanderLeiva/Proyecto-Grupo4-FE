@@ -1,14 +1,9 @@
 <div class="contenedor">
 
+  <app-navbar />
+
   <div class="header">
-    <h1>Inventario</h1>
-    <nav class="menu">
-      <a mat-button routerLink="/agenda">Agenda</a>
-      <a mat-button routerLink="/medicamentos">Medicamentos</a>
-      <a mat-button routerLink="/inventario">Inventario</a>
-      <a mat-button routerLink="/recetas">Recetas</a>
-      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
-    </nav>
+    <h1>Medicamentos</h1>
   </div>
 
   <mat-card class="form-card">
@@ -53,7 +48,7 @@
     </mat-card-content>
 
     <mat-card-actions>
-      <button mat-raised-button color="primary" (click)="onEntrada()" [disabled]="cargando">
+      <button mat-flat-button (click)="onEntrada()" [disabled]="cargando">
         {{ cargando ? 'Guardando...' : 'Agregar stock' }}
       </button>
     </mat-card-actions>
@@ -91,7 +86,7 @@
             <mat-label>Nuevo stock</mat-label>
             <input matInput type="number" min="0" step="1" [(ngModel)]="nuevoStock">
           </mat-form-field>
-          <button mat-raised-button color="primary" (click)="onActualizar()">Guardar</button>
+          <button mat-flat-button (click)="onActualizar()">Guardar</button>
           <button mat-button (click)="editando = null">Volver</button>
         </mat-card-content>
       }

@@ -1,0 +1,108 @@
+<div class="contenedor">
+
+  <app-navbar />
+
+  <div class="header">
+    <div class="titulo">
+      <h1>Usuarios</h1>
+      <p class="subtitulo">Crea personal de salud y administradores, y gestiona los roles</p>
+    </div>
+  </div>
+
+  <mat-card class="form-card" appearance="outlined">
+    <mat-card-header>Nuevo usuario</mat-card-header>
+
+    <mat-card-content>
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre completo</mat-label>
+          <input matInput [(ngModel)]="nombre">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Correo</mat-label>
+          <input matInput type="email" [(ngModel)]="correo">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" [(ngModel)]="contrasena">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Rol</mat-label>
+          <mat-select [(ngModel)]="rol">
+            @for (r of roles; track r) {
+              <mat-option [value]="r">{{ r }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-flat-button (click)="onCrear()" [disabled]="cargando">
+        {{ cargando ? 'Creando...' : 'Crear usuario' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Buscar por nombre o correo</mat-label>
+    <input matInput [(ngModel)]="busqueda">
+  </mat-form-field>
+
+  @if (usuariosFiltrados.length === 0) {
+    <p class="empty">No hay usuarios para mostrar.</p>
+  }
+
+  @for (u of usuariosFiltrados; track u.id) {
+    <mat-card class="item-card" appearance="outlined">
+      <mat-card-content>
+        <div class="item-header">
+          <div>
+            <h3>{{ u.fullName }}</h3>
+            <div class="correo">{{ u.email }}</div>
+          </div>
+          <span [class]="'estado ' + (u.isActive ? 'Atendida' : 'Cancelada')">
+            {{ u.isActive ? 'Activo' : 'Inactivo' }}
+          </span>
+        </div>
+
+        <div class="fila-acciones">
+          <mat-form-field appearance="outline" class="campo-rol">
+            <mat-label>Rol</mat-label>
+            <mat-select
+              [ngModel]="u.role"
+              (selectionChange)="onCambiarRol(u, $event.value)"
+              [disabled]="u.id === idPropio"
+            >
+              @for (r of roles; track r) {
+                <mat-option [value]="r">{{ r }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <button
+            mat-stroked-button
+            [attr.color]="u.isActive ? 'warn' : null"
+            (click)="onCambiarEstado(u)"
+            [disabled]="u.id === idPropio"
+          >
+            {{ u.isActive ? 'Desactivar' : 'Activar' }}
+          </button>
+        </div>
+
+        <div class="codigo-id">ID: {{ u.id }}</div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+</div>

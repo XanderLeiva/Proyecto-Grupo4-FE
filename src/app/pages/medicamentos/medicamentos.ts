@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -8,11 +8,18 @@ import { AuthService } from '../../services/auth.service';
 import { MedicamentoService } from '../../services/medicamento.service';
 import { mensajeDeError } from '../../services/errores';
 import { Medicamento } from '../../models/medicamento.model';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-medicamentos',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatInputModule, MatButtonModule, MatCardModule],
+  imports: [
+    FormsModule,
+    MatInputModule,
+    MatButtonModule,
+    MatCardModule,
+    NavbarComponent,
+  ],
   templateUrl: './medicamentos.html',
   styleUrl: './medicamentos.css',
 })

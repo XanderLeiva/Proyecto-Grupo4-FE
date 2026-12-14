@@ -1,14 +1,9 @@
 <div class="contenedor">
 
+  <app-navbar />
+
   <div class="header">
-    <h1>Recetas</h1>
-    <nav class="menu">
-      <a mat-button routerLink="/agenda">Agenda</a>
-      <a mat-button routerLink="/medicamentos">Medicamentos</a>
-      <a mat-button routerLink="/inventario">Inventario</a>
-      <a mat-button routerLink="/recetas">Recetas</a>
-      <button mat-raised-button color="warn" (click)="onLogout()">Cerrar Sesion</button>
-    </nav>
+    <h1>Medicamentos</h1>
   </div>
 
   <mat-card class="form-card">
@@ -55,7 +50,7 @@
     </mat-card-content>
 
     <mat-card-actions>
-      <button mat-raised-button color="primary" (click)="onCrear()" [disabled]="cargando">
+      <button mat-flat-button (click)="onCrear()" [disabled]="cargando">
         {{ cargando ? 'Guardando...' : 'Crear receta' }}
       </button>
     </mat-card-actions>
@@ -79,7 +74,7 @@
 
       <mat-card-actions>
         @if (r.estado !== estados.Completa) {
-          <button mat-raised-button color="primary" (click)="abrirEntrega(r)">Entregar</button>
+          <button mat-flat-button (click)="abrirEntrega(r)">Entregar</button>
         }
         <button mat-stroked-button (click)="verEntregas(r)">Ver entregas</button>
       </mat-card-actions>
@@ -103,7 +98,7 @@
               <mat-label>Cantidad a entregar</mat-label>
               <input matInput type="number" min="1" step="1" [(ngModel)]="cantidadEntrega">
             </mat-form-field>
-            <button mat-raised-button color="primary" (click)="onEntregar()">Confirmar entrega</button>
+            <button mat-flat-button (click)="onEntregar()">Confirmar entrega</button>
           }
           <button mat-button (click)="recetaActiva = null">Volver</button>
         </mat-card-content>

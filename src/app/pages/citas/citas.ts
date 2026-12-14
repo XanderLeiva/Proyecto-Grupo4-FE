@@ -12,14 +12,14 @@ import { CentroService } from '../../services/centro.service';
 import { Cita, EstadosCita } from '../../models/cita.model';
 import { CentroSalud } from '../../models/centro.model';
 import { ServicioSalud } from '../../models/serviciosalud.model';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-citas',
   standalone: true,
-  imports: [FormsModule, MatInputModule, MatButtonModule, MatCardModule, MatSelectModule],
   imports: [
+    NavbarComponent,
     FormsModule,
-    RouterLink,
     MatInputModule,
     MatButtonModule,
     MatCardModule,

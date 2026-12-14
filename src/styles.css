@@ -1,1 +1,97 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tema neutro para entorno hospitalario (azul grisáceo + grises suaves) */
+:root {
+  --sg-fondo: #f4f6f8;
+  --sg-superficie: #ffffff;
+  --sg-borde: #dde3ea;
+  --sg-texto: #1f2933;
+  --sg-texto-suave: #5f6c7b;
+  --sg-primario: #3d6b8a;
+  --sg-primario-oscuro: #2f5671;
+  --sg-primario-claro: #e6eef4;
+  --sg-peligro: #a94442;
+
+  /* Tokens de Angular Material */
+  --mat-sys-primary: var(--sg-primario);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: var(--sg-primario-claro);
+  --mat-sys-on-primary-container: var(--sg-primario-oscuro);
+  --mat-sys-error: var(--sg-peligro);
+  --mat-sys-surface: var(--sg-superficie);
+  --mat-sys-on-surface: var(--sg-texto);
+  --mat-sys-on-surface-variant: var(--sg-texto-suave);
+  --mat-sys-outline: #b8c2cc;
+  --mat-sys-outline-variant: var(--sg-borde);
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--sg-fondo);
+  color: var(--sg-texto);
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+h1, h2, h3 { color: var(--sg-texto); font-weight: 600; }
+
+/* ---------- Estructura común de las páginas ---------- */
+.contenedor, .citas-container, .agenda-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--sg-borde);
+}
+.header h1 { margin: 0; font-size: 24px; }
+.subtitulo { margin: 4px 0 0; color: var(--sg-texto-suave); font-size: 14px; }
+
+/* ---------- Tarjetas ---------- */
+mat-card {
+  background: var(--sg-superficie);
+  border: 1px solid var(--sg-borde);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(31, 41, 51, 0.04);
+}
+mat-card-header { padding: 14px 16px 4px; font-size: 17px; font-weight: 600; color: var(--sg-primario-oscuro); }
+mat-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.form-card { margin-bottom: 24px; padding: 6px 6px 2px; }
+.item-card, .cita-card { margin-bottom: 12px; }
+.item-header, .cita-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.item-header h3, .cita-header h3 { margin: 0; font-size: 16px; }
+mat-form-field { width: 100%; display: block; }
+.fechas-cercanas {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 12px; font-size: 14px; color: var(--sg-texto-suave);
+}
+
+/* ---------- Mensajes ---------- */
+.error, .exito, .success, .mensaje-ok, .mensaje-error {
+  margin: 4px 0 12px; padding: 10px 14px; border-radius: 6px;
+  font-size: 14px; border-left: 3px solid;
+}
+.error, .mensaje-error { background: #f8ecec; color: var(--sg-peligro); border-left-color: var(--sg-peligro); }
+.exito, .success, .mensaje-ok { background: #eaf3ee; color: #2e6b4f; border-left-color: #2e6b4f; }
+.empty { color: var(--sg-texto-suave); text-align: center; padding: 24px 0; }
+
+/* ---------- Estados (tonos suaves) ---------- */
+.estado {
+  padding: 3px 12px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.Programada, .Pendiente { background: #e6eef4; color: #2f5671; }
+.Atendida, .Completa    { background: #e5f0ea; color: #2e6b4f; }
+.Cancelada, .alerta     { background: #f3e6e6; color: #8a3b3a; }
+.NoAsistio, .Parcial    { background: #f4eddc; color: #7a6130; }
+
+/* Botones destructivos (color="warn" ya no se pinta en Material 3) */
+button[color="warn"] {
+  --mat-button-text-label-text-color: var(--sg-peligro);
+  --mat-button-outlined-label-text-color: var(--sg-peligro);
+  --mat-button-outlined-outline-color: #d9b4b3;
+}
