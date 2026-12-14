@@ -36,8 +36,8 @@
       <mat-form-field appearance="outline">
         <mat-label>Servicio</mat-label>
         <mat-select [(ngModel)]="servicio" [disabled]="servicios.length === 0">
-          @for (s of servicios; track s) {
-            <mat-option [value]="s">{{ s }}</mat-option>
+          @for (s of servicios; track s.id) {
+            <mat-option [value]="s.id">{{ s.nombre }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
@@ -85,7 +85,7 @@
             {{ cita.estadoCita }}
           </span>
         </div>
-        <p>Servicio: {{ cita.servicio }}</p>
+        <p>Servicio: {{ nombreServicio(cita.servicio) }}</p>
         <p>Fecha: {{ cita.fechaCita }}</p>
         @if (cita.motivoEstado) {
           <p>Motivo: {{ cita.motivoEstado }}</p>

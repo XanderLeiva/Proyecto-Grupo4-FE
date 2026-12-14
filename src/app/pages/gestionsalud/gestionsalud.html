@@ -1,0 +1,169 @@
+<div class="gestion-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Administración de Servicios, Horarios y Personal</mat-card-title>
+      <mat-card-subtitle>
+        Los días de horario se guardan en minúsculas con tilde y los cupos se generan en citas según capacidad diaria.
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline" class="campo">
+        <mat-label>Centro de Salud</mat-label>
+        <mat-select [(ngModel)]="centroSeleccionadoId" (selectionChange)="onCambiarCentro()">
+          @for (centro of centros; track centro.id) {
+            <mat-option [value]="centro.id">
+              {{ centro.nombre }} ({{ centro.municipio }})
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (mensajeExito) {
+        <p class="mensaje-ok">{{ mensajeExito }}</p>
+      }
+      @if (mensajeError) {
+        <p class="mensaje-error">{{ mensajeError }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <div class="grid-dos">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Servicios del Centro</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form (ngSubmit)="guardarServicio()">
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Nombre del servicio</mat-label>
+            <input matInput name="nombreServicio" [(ngModel)]="nuevoServicio.nombre" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Descripción</mat-label>
+            <input matInput name="descServicio" [(ngModel)]="nuevoServicio.descripcion" required />
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+            Agregar Servicio
+          </button>
+        </form>
+
+        <hr />
+
+        @for (srv of servicios; track srv.id) {
+          <div class="item-lista">
+            <div>
+              <strong>{{ srv.nombre }}</strong> — {{ srv.descripcion }}
+              <div class="codigo-id">ID Servicio: {{ srv.id }}</div>
+            </div>
+            <button mat-button color="warn" (click)="eliminarServicio(srv.id)">Eliminar</button>
+          </div>
+        } @empty {
+          <p>No hay servicios registrados para este centro.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Personal Asignado al Centro</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form (ngSubmit)="asignarPersonal()">
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>ID Personal de Salud</mat-label>
+            <input matInput name="personalId" [(ngModel)]="nuevaAsignacion.personalSaludId" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Rol en el centro</mat-label>
+            <input matInput name="rolCentro" [(ngModel)]="nuevaAsignacion.rolEnCentro" placeholder="Ej. Médico General" required />
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+            Asignar Personal
+          </button>
+        </form>
+
+        <hr />
+
+        @for (asig of personalAsignado; track asig.id) {
+          <div class="item-lista">
+            <div>
+              <strong>Personal ID:</strong> {{ asig.personalSaludId }}
+              <div>Rol: {{ asig.rolEnCentro }}</div>
+            </div>
+            <button mat-button color="warn" (click)="removerPersonal(asig.id)">Desvincular</button>
+          </div>
+        } @empty {
+          <p>No hay personal activo asignado a este centro.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Horarios de Atención</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="crearHorario()">
+        <div class="fila-inline">
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Servicio</mat-label>
+            <mat-select name="horarioServicio" [(ngModel)]="nuevoHorario.servicioSaludId" required>
+              @for (srv of servicios; track srv.id) {
+                <mat-option [value]="srv.id">{{ srv.nombre }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Día de la semana</mat-label>
+            <mat-select name="diaSemana" [(ngModel)]="nuevoHorario.diaSemana" required>
+              @for (dia of diasSemana; track dia) {
+                <mat-option [value]="dia">{{ dia }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="fila-inline">
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Hora inicio (HH:mm)</mat-label>
+            <input matInput name="horaInicio" [(ngModel)]="nuevoHorario.horaInicio" placeholder="08:00" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo">
+            <mat-label>Hora fin (HH:mm)</mat-label>
+            <input matInput name="horaFin" [(ngModel)]="nuevoHorario.horaFin" placeholder="16:00" required />
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="campo">
+          <mat-label>Capacidad diaria (cupos)</mat-label>
+          <input matInput type="number" name="capacidadDiaria" [(ngModel)]="nuevoHorario.capacidadDiaria" min="1" max="500" required />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+          Crear Horario
+        </button>
+      </form>
+
+      <hr />
+
+      @for (h of horarios; track h.id) {
+        <div class="item-lista">
+          <div>
+            <strong>{{ h.diaSemana }}</strong> | {{ h.horaInicio }} - {{ h.horaFin }} | Cupos/día: {{ h.capacidadDiaria }}
+            <div class="codigo-id">Servicio ID: {{ h.servicioSaludId }} | Activo: {{ h.estaActivo ? 'Sí' : 'No' }}</div>
+          </div>
+          <button mat-button color="warn" (click)="eliminarHorario(h.id)">Eliminar</button>
+        </div>
+      } @empty {
+        <p>No hay horarios configurados para este centro.</p>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

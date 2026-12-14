@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
@@ -10,6 +10,7 @@ import { CitaService } from '../../services/cita.service';
 import { CentroService } from '../../services/centro.service';
 import { Cita, EstadosCita } from '../../models/cita.model';
 import { CentroSalud } from '../../models/centro.model';
+import { ServicioSalud } from '../../models/serviciosalud.model';
 
 @Component({
   selector: 'app-citas',
@@ -21,7 +22,8 @@ import { CentroSalud } from '../../models/centro.model';
 export class CitasComponent implements OnInit {
   citas: Cita[] = [];
   centros: CentroSalud[] = [];
-  servicios: string[] = [];
+  serviciosCatalogo: ServicioSalud[] = [];
+  servicios: ServicioSalud[] = [];
 
   municipio: string = '';
   idCentro: string = '';
@@ -41,6 +43,7 @@ export class CitasComponent implements OnInit {
     private citaService: CitaService,
     private centroService: CentroService,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -62,9 +65,11 @@ export class CitasComponent implements OnInit {
     this.centroService.obtenerCentros().subscribe({
       next: (data) => {
         this.centros = data;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.mensajeError = 'No se pudieron cargar los centros de salud';
+        this.cdr.detectChanges();
       },
     });
   }
@@ -73,9 +78,11 @@ export class CitasComponent implements OnInit {
     this.citaService.obtenerMisCitas().subscribe({
       next: (data) => {
         this.citas = data;
+        this.cdr.detectChanges();
       },
       error: () => {
         this.mensajeError = 'No se pudieron cargar las citas';
+        this.cdr.detectChanges();
       },
     });
   }
@@ -84,28 +91,58 @@ export class CitasComponent implements OnInit {
     this.idCentro = '';
     this.servicio = '';
     this.servicios = [];
+    this.serviciosCatalogo = [];
   }
 
-  // al elegir un centro se cargan los servicios que tiene horario
+  // al elegir un centro se cargan los servicios con horario activo y se asocian a su nombre
   onCentroChange() {
     this.servicio = '';
     this.servicios = [];
+    this.serviciosCatalogo = [];
     if (!this.idCentro) return;
 
-    this.centroService.obtenerHorariosPorCentro(this.idCentro).subscribe({
-      next: (horarios) => {
-        this.servicios = [
-          ...new Set(horarios.filter((h) => h.estaActivo).map((h) => h.servicioSaludId)),
-        ];
+    this.centroService.obtenerServiciosPorCentro(this.idCentro).subscribe({
+      next: (catalogo) => {
+        this.serviciosCatalogo = catalogo;
+        this.centroService.obtenerHorariosPorCentro(this.idCentro).subscribe({
+          next: (horarios) => {
+            const idsConHorarioActivo = [
+              ...new Set(horarios.filter((h) => h.estaActivo).map((h) => h.servicioSaludId)),
+            ];
+
+            this.servicios = idsConHorarioActivo.map((idSrv) => {
+              const encontrado = this.serviciosCatalogo.find((s) => s.id === idSrv);
+              return (
+                encontrado ?? {
+                  id: idSrv,
+                  centroSaludId: this.idCentro,
+                  nombre: idSrv,
+                  descripcion: '',
+                  estaActivo: true,
+                }
+              );
+            });
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.mensajeError = 'No se pudieron cargar los horarios del centro';
+            this.cdr.detectChanges();
+          },
+        });
       },
       error: () => {
         this.mensajeError = 'No se pudieron cargar los servicios del centro';
+        this.cdr.detectChanges();
       },
     });
   }
 
   nombreCentro(id: string): string {
     return this.centros.find((c) => c.id === id)?.nombre ?? id;
+  }
+
+  nombreServicio(idOrNombre: string): string {
+    return this.serviciosCatalogo.find((s) => s.id === idOrNombre)?.nombre ?? idOrNombre;
   }
 
   onSolicitar(): void {
@@ -132,14 +169,17 @@ export class CitasComponent implements OnInit {
           this.mensajeExito = `Cita programada para el ${nueva.fechaCita}`;
           this.fecha = '';
           this.cargando = false;
+          this.cdr.detectChanges();
         },
         error: (error) => {
-          this.mensajeError = error.error?.message ?? 'No se pudo solicitar la cita';
+          this.mensajeError =
+            error.error?.mensaje ?? error.error?.message ?? 'No se pudo solicitar la cita';
           // si el cupo se agoto, el backend manda las fechas cercanas con cupo
           if (this.mensajeError.includes('Fechas cercanas')) {
             this.fechasCercanas = this.mensajeError.match(/\d{4}-\d{2}-\d{2}/g) ?? [];
           }
           this.cargando = false;
+          this.cdr.detectChanges();
         },
       });
   }
@@ -158,9 +198,12 @@ export class CitasComponent implements OnInit {
       next: (actualizada) => {
         this.citas = this.citas.map((c) => (c.id === actualizada.id ? actualizada : c));
         this.mensajeExito = 'Cita cancelada, el cupo fue liberado';
+        this.cdr.detectChanges();
       },
       error: (error) => {
-        this.mensajeError = error.error?.message ?? 'No se pudo cancelar la cita';
+        this.mensajeError =
+          error.error?.mensaje ?? error.error?.message ?? 'No se pudo cancelar la cita';
+        this.cdr.detectChanges();
       },
     });
   }
