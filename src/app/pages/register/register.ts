@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ChangeDetectorRef, Component } from '@angular/core';
 
 @Component({
   selector: 'app-register',
@@ -29,7 +30,7 @@ export class RegisterComponent {
 
   isLoading: boolean = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router, private cdr: ChangeDetectorRef) {}
 
   onRegister() {
     this.errorMessage = '';
@@ -40,6 +41,7 @@ export class RegisterComponent {
       next: () => {
         this.successMessage = 'Cuenta creada. Inicie sesion';
         this.isLoading = false;
+        this.cdr.detectChanges();
         setTimeout(() => this.router.navigate(['/login']), 1500);
       },
       error: (err) => {
@@ -48,6 +50,7 @@ export class RegisterComponent {
           (typeof err?.error === 'string' ? err.error : '') ||
           'Error al registrar. Intente de nuevo';
         this.isLoading = false;
+        this.cdr.detectChanges();
       },
     });
   }

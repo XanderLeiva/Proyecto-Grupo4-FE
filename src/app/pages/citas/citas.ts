@@ -133,6 +133,7 @@ export class CitasComponent implements OnInit {
     }).subscribe({
       next: ({ catalogo, horarios }) => {
         if (idCentro !== this.idCentro) return;
+        catalogo.forEach((s) => (this.nombresServicios[s.id] = s.nombre));
         const conHorario = new Set(
           horarios.filter((h) => h.estaActivo).map((h) => h.servicioSaludId),
         );
