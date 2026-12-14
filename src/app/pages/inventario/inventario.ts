@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -12,18 +12,19 @@ import { MedicamentoService } from '../../services/medicamento.service';
 import { mensajeDeError } from '../../services/errores';
 import { Inventario } from '../../models/inventario.model';
 import { Medicamento } from '../../models/medicamento.model';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-inventario',
   standalone: true,
   imports: [
     FormsModule,
-    RouterLink,
     MatInputModule,
     MatButtonModule,
     MatCardModule,
     MatSelectModule,
     MatCheckboxModule,
+    NavbarComponent,
   ],
   templateUrl: './inventario.html',
   styleUrl: './inventario.css',
@@ -135,13 +136,15 @@ export class InventarioComponent implements OnInit {
       return;
     }
 
-    this.inventarioService.actualizarStock(this.editando.id, { nuevoStock: this.nuevoStock }).subscribe({
-      next: () => {
-        this.editando = null;
-        this.exito('Stock actualizado');
-      },
-      error: (error) => this.fallo(error, 'No se pudo actualizar el stock'),
-    });
+    this.inventarioService
+      .actualizarStock(this.editando.id, { nuevoStock: this.nuevoStock })
+      .subscribe({
+        next: () => {
+          this.editando = null;
+          this.exito('Stock actualizado');
+        },
+        error: (error) => this.fallo(error, 'No se pudo actualizar el stock'),
+      });
   }
 
   private exito(mensaje: string): void {

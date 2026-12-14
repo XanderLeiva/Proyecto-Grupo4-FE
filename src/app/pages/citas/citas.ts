@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -11,17 +11,18 @@ import { CentroService } from '../../services/centro.service';
 import { Cita, EstadosCita } from '../../models/cita.model';
 import { CentroSalud } from '../../models/centro.model';
 import { ServicioSalud } from '../../models/serviciosalud.model';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-citas',
   standalone: true,
   imports: [
     FormsModule,
-    RouterLink,
     MatInputModule,
     MatButtonModule,
     MatCardModule,
     MatSelectModule,
+    NavbarComponent,
   ],
   templateUrl: './citas.html',
   styleUrl: './citas.css',

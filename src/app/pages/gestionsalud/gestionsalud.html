@@ -1,3 +1,4 @@
+<app-navbar />
 <div class="gestion-container">
   <mat-card>
     <mat-card-header>
@@ -44,7 +45,7 @@
             <input matInput name="descServicio" [(ngModel)]="nuevoServicio.descripcion" required />
           </mat-form-field>
 
-          <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+          <button mat-flat-button type="submit" [disabled]="!centroSeleccionadoId">
             Agregar Servicio
           </button>
         </form>
@@ -81,7 +82,7 @@
             <input matInput name="rolCentro" [(ngModel)]="nuevaAsignacion.rolEnCentro" placeholder="Ej. Médico General" required />
           </mat-form-field>
 
-          <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+          <button mat-flat-button  type="submit" [disabled]="!centroSeleccionadoId">
             Asignar Personal
           </button>
         </form>
@@ -146,7 +147,7 @@
           <input matInput type="number" name="capacidadDiaria" [(ngModel)]="nuevoHorario.capacidadDiaria" min="1" max="500" required />
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" [disabled]="!centroSeleccionadoId">
+        <button mat-flat-button type="submit" [disabled]="!centroSeleccionadoId">
           Crear Horario
         </button>
       </form>

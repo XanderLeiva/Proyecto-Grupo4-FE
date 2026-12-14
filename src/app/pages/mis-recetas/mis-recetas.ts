@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router}  from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { AuthService } from '../../services/auth.service';
@@ -10,11 +10,12 @@ import { mensajeDeError } from '../../services/errores';
 import { CentroSalud } from '../../models/centro.model';
 import { Medicamento } from '../../models/medicamento.model';
 import { Receta } from '../../models/receta.model';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-mis-recetas',
   standalone: true,
-  imports: [RouterLink, MatButtonModule, MatCardModule],
+  imports: [ MatButtonModule, MatCardModule, NavbarComponent],
   templateUrl: './mis-recetas.html',
   styleUrl: './mis-recetas.css',
 })

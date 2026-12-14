@@ -1,0 +1,19 @@
+<header class="barra">
+  <div class="barra-contenido">
+    <span class="marca">SIGECAM</span>
+
+    <nav class="enlaces">
+      @for (e of enlaces; track e.ruta) {
+        <a mat-button [routerLink]="e.ruta" routerLinkActive="activo">{{ e.texto }}</a>
+      }
+    </nav>
+
+    <div class="usuario">
+      <div class="datos">
+        <span class="nombre">{{ nombre }}</span>
+        <span class="rol">{{ rol }}</span>
+      </div>
+      <button mat-stroked-button (click)="onLogout()">Cerrar sesión</button>
+    </div>
+  </div>
+</header>

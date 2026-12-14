@@ -1,18 +1,9 @@
 <div class="agenda-container">
+<app-navbar />
 
-  <div class="header">
-    <h1>Agenda del dia</h1>
-    @if (esPersonal) {
-      <nav>
-        <a mat-button routerLink="/medicamentos">Medicamentos</a>
-        <a mat-button routerLink="/inventario">Inventario</a>
-        <a mat-button routerLink="/recetas">Recetas</a>
-      </nav>
-    }
-    <button mat-raised-button color="warn" (click)="onLogout()">
-      Cerrar Sesion
-    </button>
-  </div>
+<div class="header">
+  <h1>Agenda del día</h1>
+</div>
 
   <mat-card class="form-card">
     <mat-card-content>
@@ -52,7 +43,7 @@
 
       @if (cita.estadoCita === estados.Programada) {
         <mat-card-actions>
-          <button mat-raised-button color="primary" (click)="onAtendida(cita)">Atendida</button>
+          <button mat-flat-button (click)="onAtendida(cita)">Atendida</button>
           <button mat-stroked-button (click)="onInasistencia(cita)">No asistio</button>
           <button mat-stroked-button (click)="abrirAccion(cita, 'reprogramar')">Reprogramar</button>
           <button mat-stroked-button color="warn" (click)="abrirAccion(cita, 'cancelar')">Cancelar</button>
@@ -71,7 +62,7 @@
             <mat-label>Justificacion</mat-label>
             <textarea matInput rows="2" [(ngModel)]="justificacion"></textarea>
           </mat-form-field>
-          <button mat-raised-button color="primary" (click)="onConfirmarAccion()">
+          <button mat-flat-button (click)="onConfirmarAccion()">
             Confirmar {{ accion }}
           </button>
           <button mat-button (click)="cerrarAccion()">Volver</button>

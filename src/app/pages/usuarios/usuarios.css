@@ -1,0 +1,36 @@
+/* Estilos comunes en src/styles.css */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  padding-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.correo {
+  color: var(--sg-texto-suave);
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.fila-acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.campo-rol {
+  width: 220px;
+  margin: 0;
+}
+
+.codigo-id {
+  font-size: 12px;
+  color: var(--sg-texto-suave);
+  word-break: break-all;
+}

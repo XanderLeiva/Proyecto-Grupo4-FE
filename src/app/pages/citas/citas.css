@@ -1,68 +1,40 @@
-.citas-container {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 20px;
+/* Estilos comunes en src/styles.css */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  padding-top: 12px;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
 }
 
-.form-card {
-  margin-bottom: 30px;
-  padding: 10px;
-}
+.cita-card { border-left: 4px solid var(--sg-borde); }
 
-mat-form-field {
-  width: 100%;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.error {
-  color: red;
+.cita-datos p {
+  margin: 4px 0;
   font-size: 14px;
 }
 
-.exito {
-  color: #1b5e20;
-  font-size: 14px;
-}
-
-.empty {
-  color: gray;
-  text-align: center;
-}
-
-.fechas-cercanas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.cita-card {
-  margin-bottom: 15px;
-}
-
-.cita-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.estado {
-  padding: 2px 10px;
-  border-radius: 12px;
+.etiqueta {
+  display: inline-block;
+  min-width: 72px;
+  color: var(--sg-texto-suave);
   font-size: 12px;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.Programada { background-color: #bbdefb; color: #0d47a1; }
-.Atendida   { background-color: #c8e6c9; color: #1b5e20; }
-.Cancelada  { background-color: #ffcdd2; color: #b71c1c; }
-.NoAsistio  { background-color: #fff9c4; color: #f57f17; }
+.seccion-titulo { margin: 0; font-size: 17px; color: var(--sg-primario-oscuro); }
+.lista-titulo { margin: 28px 0 12px; }
+
+.btn-cancelar {
+  --mat-button-outlined-label-text-color: var(--sg-peligro);
+  --mat-button-outlined-outline-color: #d9b4b3;
+}
+
+.borde-Programada { border-left-color: #3d6b8a; }
+.borde-Atendida   { border-left-color: #4f8a6c; }
+.borde-Cancelada  { border-left-color: #b97c7b; }
+.borde-NoAsistio  { border-left-color: #b39a5e; }

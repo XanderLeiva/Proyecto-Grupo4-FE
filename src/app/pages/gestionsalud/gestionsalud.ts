@@ -10,6 +10,7 @@ import { CentroSalud, HorarioSalud } from '../../models/centro.model';
 import { ServicioSalud } from '../../models/serviciosalud.model';
 import { AsignacionPersonalSalud } from '../../models/asignacionpersonal.model';
 import { CentroService, DIAS_SEMANA_VALIDOS } from '../../services/centro.service';
+import { NavbarComponent } from '../../components/navbar/navbar';
 
 @Component({
   selector: 'app-gestionsalud',
@@ -22,6 +23,7 @@ import { CentroService, DIAS_SEMANA_VALIDOS } from '../../services/centro.servic
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
+    NavbarComponent,
   ],
   templateUrl: './gestionsalud.html',
   styleUrl: './gestionsalud.css',
