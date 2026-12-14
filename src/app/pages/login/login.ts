@@ -57,6 +57,11 @@ export class LoginComponent {
           err?.error?.message || err?.error?.mensaje || 'Credenciales inválidas. Intente de nuevo.';
         this.isLoading = false;
         this.cdr?.detectChanges();
+
+      error: (err) => {
+        this.errorMessage = err?.error?.message || 'Credenciales Invalidas. Intente de nuevo';
+        this.isLoading = false;
+        this.cdr.detectChanges();
       },
     });
   }
